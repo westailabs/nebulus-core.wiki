@@ -21,6 +21,10 @@ Platform Projects (Prime, Edge)
 |  |  Vector  |  |  Memory  |  | Intelligence  |    |
 |  | (Chroma) |  | (Graph)  |  |  (13 engines) |    |
 |  +----------+  +----------+  +---------------+    |
+|  +----------+                                      |
+|  |   MCP    |  10 platform-agnostic tools           |
+|  | (FastMCP)|  (filesystem, search, web, docs, sh) |
+|  +----------+                                      |
 |                                                    |
 |  +--------------------------------------------+   |
 |  |  Domain Templates (dealership, medical,     |   |
@@ -53,6 +57,7 @@ src/nebulus_core/
 |       +-- services.py      # up, down, status, restart, logs
 |       +-- models.py        # model list, model get
 |       +-- memory.py        # memory status, memory consolidate
+|       +-- tools.py         # tools start, tools list (MCP server)
 +-- platform/
 |   +-- base.py              # PlatformAdapter protocol + ServiceInfo
 |   +-- detection.py         # OS/hardware auto-detection
@@ -66,6 +71,10 @@ src/nebulus_core/
 |   +-- models.py            # Entity, Relation, MemoryItem, GraphStats
 |   +-- graph_store.py       # NetworkX knowledge graph (GraphStore)
 |   +-- consolidator.py      # LLM-powered memory consolidation
++-- mcp/
+|   +-- config.py            # MCPConfig Pydantic model
+|   +-- server.py            # create_server() factory
+|   +-- tools/               # 5 tool modules (filesystem, search, web, documents, shell)
 +-- intelligence/
 |   +-- core/                # 13 engine modules
 |   |   +-- orchestrator.py  # Workflow orchestration
@@ -162,7 +171,7 @@ PlatformAdapter instance
 
 The central abstraction. See [Platform Adapter Protocol](Platform-Adapter-Protocol) for full details.
 
-Properties: `platform_name`, `services`, `llm_base_url`, `chroma_settings`, `default_model`, `data_dir`
+Properties: `platform_name`, `services`, `llm_base_url`, `chroma_settings`, `default_model`, `data_dir`, `mcp_settings`
 Methods: `start_services()`, `stop_services()`, `restart_services()`, `get_logs()`, `platform_specific_commands()`
 
 ### ServiceInfo Model
@@ -195,9 +204,10 @@ YAML-driven configuration for industry verticals. Templates define:
 - [Intelligence Layer](Intelligence-Layer)
 - [LLM Client](LLM-Client)
 - [Vector Client](Vector-Client)
+- [MCP Tool Server](MCP-Tool-Server)
 - [Installation Guide](Installation-Guide)
 
 ---
 
-**Last Updated**: February 6, 2026
+**Last Updated**: February 9, 2026
 **Version**: 0.1.0

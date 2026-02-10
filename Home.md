@@ -15,6 +15,7 @@ Nebulus Core provides the foundational modules used by all Nebulus platform and 
 - **Memory System** - Knowledge graph with NetworkX + JSON persistence
 - **Intelligence Layer** - 13 specialized engines for data processing and analysis
 - **Domain Templates** - Vertical industry templates (medical, legal, dealership, accounting)
+- **MCP Tool Server** - Platform-agnostic MCP tools (filesystem, search, web, documents, shell)
 - **Audit Logging** - HIPAA-compliant audit trail with SQLite storage
 
 ## Quick Links
@@ -32,6 +33,7 @@ Nebulus Core provides the foundational modules used by all Nebulus platform and 
 ### API Reference
 - [LLM Client](LLM-Client)
 - [Vector Client](Vector-Client)
+- [MCP Tool Server](MCP-Tool-Server)
 - [Audit Logger](Audit-Logger)
 - [Memory System](Memory-System)
 
@@ -68,10 +70,11 @@ Nebulus Core is consumed by these platform projects:
 | Models | Pydantic | Data validation and serialization |
 | Data | Pandas + SQLAlchemy | Data processing and SQL queries |
 | Parsing | BeautifulSoup4 + PyYAML | HTML and config file parsing |
+| MCP | FastMCP + selectolax | MCP tool server and HTML parsing |
 | Audit | SQLite | Compliance-ready audit logging |
 | Testing | pytest | Unit and integration tests |
 
 ---
 
-**Last Updated**: February 6, 2026
+**Last Updated**: February 9, 2026
 **Version**: 0.1.0

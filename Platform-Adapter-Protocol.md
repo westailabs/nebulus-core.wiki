@@ -63,6 +63,16 @@ class PlatformAdapter(Protocol):
         """Stream logs for a service."""
         ...
 
+    @property
+    def mcp_settings(self) -> dict:
+        """MCP server configuration overrides.
+
+        Returns:
+            Dict with optional keys: workspace_path, allowed_commands,
+            server_name.
+        """
+        ...
+
     def platform_specific_commands(self) -> list:
         """Return additional Click commands for this platform."""
         ...
@@ -141,6 +151,13 @@ class PrimeAdapter:
                 description="ChromaDB vector database",
             ),
         ]
+
+    @property
+    def mcp_settings(self) -> dict:
+        return {
+            "workspace_path": Path("/workspace"),
+            "server_name": "Black Box Tools",
+        }
 ```
 
 ### Edge Adapter (macOS)
@@ -207,9 +224,10 @@ The `@runtime_checkable` decorator allows `isinstance()` checks, which the regis
 - [Architecture Overview](Architecture-Overview)
 - [LLM Client](LLM-Client)
 - [Vector Client](Vector-Client)
+- [MCP Tool Server](MCP-Tool-Server)
 - [Installation Guide](Installation-Guide)
 
 ---
 
-**Last Updated**: February 6, 2026
+**Last Updated**: February 9, 2026
 **Version**: 0.1.0
